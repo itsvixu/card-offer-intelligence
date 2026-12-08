@@ -88,7 +88,7 @@ data" banner in this mode.
 
 Two workflows in [`.github/workflows/`](.github/workflows/):
 
-- **`competitor-offer-scan.yml`** scans every Monday and Thursday at 08:00 UTC. It
+- **`competitor-offer-scan.yml`** scans every Monday and Thursday at 08:23 UTC. GitHub can start a scheduled run hours late. It
   commits the store and any new screenshots back to the repo, so the history lives in
   git, then rebuilds and publishes the site to GitHub Pages.
 - **`publish-site.yml`** runs the tests and republishes the site whenever `main`

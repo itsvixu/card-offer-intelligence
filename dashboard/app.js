@@ -35,11 +35,11 @@ function relativeDay(iso) {
   return `${Math.round(days / 7)} weeks ago`;
 }
 
-// The scheduled workflow runs Mondays and Thursdays at 08:00 UTC.
+// The scheduled workflow runs Mondays and Thursdays at 08:23 UTC (GitHub can start it later).
 function nextScan() {
   const d = new Date();
   for (let i = 0; i < 8; i++) {
-    const candidate = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() + i, 8));
+    const candidate = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() + i, 8, 23));
     if ([1, 4].includes(candidate.getUTCDay()) && candidate > d) return candidate;
   }
   return null;

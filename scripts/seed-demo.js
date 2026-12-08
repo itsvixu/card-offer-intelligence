@@ -42,6 +42,10 @@ const at = (daysAgo) => new Date(latest - daysAgo * DAY).toISOString();
 
 // Simulated earlier values. Each entry: the field that "used to be" different,
 // and how many days before the latest scan the change was detected.
+const realChanged = new Set(
+  store.getChanges({ limit: 1000 }).filter((c) => c.runId !== store.getFirstRunId()).map((c) => c.sourceId)
+);
+
 const STORY = [
   { id: 'chase-sapphire-preferred', daysAgo: 21, was: { bonusAmount: 60000 } },
   { id: 'amex-gold', daysAgo: 14, was: { spendRequirement: 6000 } },
@@ -49,7 +53,13 @@ const STORY = [
   { id: 'hsbc-premier-world-elite', daysAgo: 7, was: { bonusAmount: 40000, spendRequirement: 12000, spendWindowDays: 360 } },
   { id: 'capitalone-venture-x', daysAgo: 7, was: { annualFee: 450 } },
   { id: 'wellsfargo-active-cash', daysAgo: 0, was: { bonusAmount: 200 } },
-].filter((s) => current[s.id]);
+  // Spares, used when a card in the list above has a real change of its own.
+  { id: 'amex-uk-ba-premium-plus', daysAgo: 7, was: { bonusAmount: 20000 } },
+  { id: 'barclaycard-avios-plus', daysAgo: 14, was: { bonusAmount: 20000 } },
+]
+  // A card that has a real change in the live store never gets a made-up one.
+  .filter((s) => current[s.id] && !realChanged.has(s.id))
+  .slice(0, 6);
 
 const REVIEW = { id: 'barclaycard-avios', note: 'The page shows two different welcome bonuses, so the offer could not be read with confidence.' };
 const FAILED = { id: 'discover-it-cash-back', error: 'Page did not load within 45 seconds.' };

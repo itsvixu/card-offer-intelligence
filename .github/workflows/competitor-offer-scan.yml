@@ -4,7 +4,7 @@ name: card-offer-scan
 # scan by hand — do that once after setup before relying on the schedule.
 on:
   schedule:
-    - cron: '0 8 * * 1,4' # Monday and Thursday, 08:00 UTC
+    - cron: '23 8 * * 1,4' # Monday and Thursday, 08:23 UTC. Not on the hour: GitHub delays scheduled runs most at :00.
   workflow_dispatch: {}
 
 permissions:
