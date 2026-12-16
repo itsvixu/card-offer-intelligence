@@ -1,0 +1,11 @@
+# Opens a pull request when a GitHub Action used in .github/workflows has a newer
+# release, so old versions don't build up until GitHub stops running them.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ['*']
